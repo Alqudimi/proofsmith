@@ -43,6 +43,20 @@ def test_bundle_and_verify_commands(capsys, tmp_path: Path) -> None:
     assert "chain verified" in capsys.readouterr().out
 
 
+def test_scan_markdown_output_is_step_summary_ready(capsys, tmp_path: Path) -> None:
+    source = tmp_path / "diff.numstat"
+    tab, newline = chr(9), chr(10)
+    source.write_text(f"2{tab}1{tab}src/app.py{newline}1{tab}0{tab}docs/guide.md{newline}")
+
+    assert main(["scan", str(source), "--format", "markdown"]) == 0
+
+    output = capsys.readouterr().out
+    assert output.startswith("## ProofSmith change-surface plan" + chr(10))
+    assert "| `unit` |" in output
+    assert "| `docs-links` |" in output
+    assert "| `src/app.py` | 2 | 1 |" in output
+
+
 def test_invalid_command_input_returns_actionable_error(capsys, tmp_path: Path) -> None:
     source = tmp_path / "broken.json"
     source.write_text("not-json")

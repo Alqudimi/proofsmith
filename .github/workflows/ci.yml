@@ -26,7 +26,10 @@ jobs:
       - name: Type check
         run: mypy src
       - name: Plan checks from the change surface
-        run: git diff --numstat HEAD^ HEAD | proofsmith scan
+        shell: bash
+        run: |
+          set -o pipefail
+          git diff --numstat HEAD^ HEAD | proofsmith scan --format markdown >> "$GITHUB_STEP_SUMMARY"
 
   frontend:
     name: Frontend build

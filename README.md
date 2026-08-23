@@ -37,6 +37,8 @@ python -m pip install -e '.[test]'
 proofsmith plan examples/verification-input.json
 # Feed a real Git diff into the impact planner.
 git diff --numstat HEAD~1..HEAD | proofsmith scan
+# Render a CI-friendly Markdown summary instead of JSON.
+git diff --numstat HEAD~1..HEAD | proofsmith scan --format markdown
 proofsmith bundle examples/verification-input.json --output .proofsmith
 proofsmith verify .proofsmith/*.json
 ```
@@ -109,7 +111,7 @@ ProofSmith defaults to local execution, does not require credentials, and treats
 
 ## Roadmap
 
-The next milestones are a Git diff adapter, a plugin protocol for check providers, signed attestations, optional sandbox execution, SARIF export, and a GitHub Action that posts a compact evidence summary without uploading raw source by default.
+The next milestones are a plugin protocol for check providers, signed attestations, optional sandbox execution, SARIF export, and richer GitHub PR annotations without uploading raw source by default.
 
 ## License
 

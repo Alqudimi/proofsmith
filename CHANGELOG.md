@@ -6,6 +6,8 @@ All notable changes to ProofSmith are documented here.
 
 ### Added
 
+- Markdown output for `proofsmith scan`, suitable for GitHub Step Summary.
+- CI change-surface reports that fail closed with `pipefail` when parsing or planning fails.
 - Safe `git diff --numstat` adapter and `proofsmith scan` command.
 - Parser tests for binary files, malformed input, traversal attempts, and CLI integration.
 - Repeatable impact-planning benchmark with a documented local baseline.

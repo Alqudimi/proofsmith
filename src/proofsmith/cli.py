@@ -12,6 +12,7 @@ from .git_adapter import parse_numstat
 from .hashchain import verify_chain
 from .impact import plan_for
 from .models import ChangedFile, CheckResult, CheckStatus, VerificationRequest
+from .report import format_plan_markdown
 
 
 def _files_from_payload(payload: dict[str, object]) -> tuple[ChangedFile, ...]:
@@ -45,6 +46,9 @@ def cmd_scan(args: argparse.Namespace) -> int:
     text = args.input.read_text() if args.input else sys.stdin.read()
     files = parse_numstat(text)
     plan = plan_for(files)
+    if args.format == "markdown":
+        print(format_plan_markdown(files, plan), end="")
+        return 0
     print(
         json.dumps(
             {
@@ -105,6 +109,12 @@ def build_parser() -> argparse.ArgumentParser:
     plan.set_defaults(func=cmd_plan)
     scan = subparsers.add_parser("scan", help="derive checks from Git diff --numstat output")
     scan.add_argument("input", type=Path, nargs="?")
+    scan.add_argument(
+        "--format",
+        choices=("json", "markdown"),
+        default="json",
+        help="output format; markdown is suitable for GitHub Step Summary",
+    )
     scan.set_defaults(func=cmd_scan)
     bundle = subparsers.add_parser(
         "bundle", help="create an evidence bundle from verification input"
