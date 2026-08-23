@@ -2,11 +2,12 @@
 
 All notable changes to ProofSmith are documented here.
 
-## [0.1.0-alpha] - 2026-08-20
-
+## [0.1.1-alpha] - 2026-08-23
 ### Added
 
 - Markdown output for `proofsmith scan`, suitable for GitHub Step Summary.
+- Parent-aware CI checkout so change-surface reports work on fresh shallow clones.
+
 - CI change-surface reports that fail closed with `pipefail` when parsing or planning fails.
 - Safe `git diff --numstat` adapter and `proofsmith scan` command.
 - Parser tests for binary files, malformed input, traversal attempts, and CLI integration.
